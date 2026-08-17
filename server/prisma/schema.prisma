@@ -1,0 +1,27 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// The generator tells Prisma where to put the generated client code.
+// We import this client in our Express server to talk to the database.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+// The datasource block defines WHICH database we are using.
+// We use SQLite because it is a simple file-based database
+// that requires no installation or separate server to run.
+datasource db {
+  provider = "sqlite"
+}
+
+// A "model" in Prisma represents a table in the database.
+// Every product we sell gets stored as a row in this table.
+model Product {
+  id          Int      @id @default(autoincrement()) // unique id, increases automatically (1, 2, 3...)
+  name        String   // the product name e.g. "Ketepa Tea"
+  price       Float    // price in Kenyan Shillings (KES)
+  category    String   // e.g. "Beverages"
+  description String   // a short description of the product
+  createdAt   DateTime @default(now()) // timestamp of when the row was created (used for sorting)
+}

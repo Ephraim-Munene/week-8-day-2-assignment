@@ -1,0 +1,9 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/generated/prisma
+
+# The SQLite database file should not be committed to git.
+# It is recreated by running `npm run prisma:migrate` + `npm run seed`.
+*.db
